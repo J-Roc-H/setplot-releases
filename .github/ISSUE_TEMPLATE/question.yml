@@ -1,0 +1,15 @@
+name: 사용 문의 / Question
+description: 설치·설정·사용법이 궁금할 때
+labels: ["question"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: 무엇이 궁금하신가요
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: SetPlot / Revit 버전 (알면)
+      placeholder: SetPlot v2.0.0 / Revit 2025

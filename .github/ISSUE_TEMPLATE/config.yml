@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 공개하기 어려운 문의 (홈페이지)
+    url: https://dev.dabimci.com/feedback/
+    about: 회사 정보가 포함된 내용은 이쪽으로 보내 주세요.
+  - name: 사용법 이야기 · 활용 사례 (Discussions)
+    url: https://github.com/J-Roc-H/setplot-releases/discussions
+    about: 질문이 아니어도 괜찮습니다.

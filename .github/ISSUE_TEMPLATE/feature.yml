@@ -1,0 +1,20 @@
+name: 기능 제안 / Feature request
+description: 있으면 좋겠는 기능, 바뀌었으면 하는 동작
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 지금 어떤 점이 불편한가요
+      description: 실제 업무에서 어떤 상황인지 적어 주시면 우선순위를 정하는 데 큰 도움이 됩니다.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: 어떻게 되면 좋을까요
+  - type: input
+    id: frequency
+    attributes:
+      label: 얼마나 자주 필요한가요
+      placeholder: 매일 / 마감 때마다 / 가끔

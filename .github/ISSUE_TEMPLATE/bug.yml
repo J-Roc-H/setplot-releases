@@ -1,0 +1,63 @@
+name: 버그 신고 / Bug report
+description: 동작하지 않거나 예상과 다른 결과가 나올 때
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        알려 주셔서 감사합니다. 이 내용은 **누구나 볼 수 있습니다.** 프로젝트명·도면명 등 회사 정보는 지우고 올려 주세요.
+        공개하기 어려우면 [홈페이지 문의](https://dev.dabimci.com/feedback/)를 이용하세요.
+  - type: input
+    id: setplot-version
+    attributes:
+      label: SetPlot 버전
+      description: SetPlot 창 오른쪽 아래에 표시됩니다.
+      placeholder: v2.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: revit-version
+    attributes:
+      label: Revit 버전
+      options: ["2022", "2023", "2024", "2025", "2026", "기타"]
+    validations:
+      required: true
+  - type: dropdown
+    id: model-kind
+    attributes:
+      label: 모델 종류
+      options:
+        - 로컬 RVT
+        - 워크셰어 중앙 모델 (서버/공유 폴더)
+        - ACC / BIM 360 클라우드 모델
+        - 모름
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 어떻게 하면 생기나요
+      description: 순서대로 적어 주세요.
+      placeholder: |
+        1. 다중 RVT를 끄고
+        2. 개인 → 공용을 누르면
+        3. 경고가 뜬다
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 실제로 일어난 일
+      description: 경고·오류 문구가 있으면 그대로 붙여 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 기대한 결과
+  - type: textarea
+    id: log
+    attributes:
+      label: 로그 (선택)
+      description: "`%APPDATA%\\SetPlot\\export_log.txt`의 해당 시각 부분. 회사 정보는 지워 주세요."
+      render: text

@@ -19,7 +19,7 @@ body:
     id: revit-version
     attributes:
       label: Revit 버전
-      options: ["2022", "2023", "2024", "2025", "2026", "기타"]
+      options: ["2025", "2026", "2024", "2023", "기타"]
     validations:
       required: true
   - type: dropdown

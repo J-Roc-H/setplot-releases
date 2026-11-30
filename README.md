@@ -21,7 +21,8 @@ A free Revit add-in for batch PDF / DWG export of sheets. (English below)
 | Revit | 상태 |
 |---|---|
 | 2025 | 실제 사용 확인 |
-| 2023 · 2024 · 2026 | 설치는 되지만 아직 확인하지 못했습니다 |
+| 2023 · 2024 · 2026 | 실험적 지원 (설치는 되지만 아직 확인하지 못했습니다) |
+| 2022 이하 | 설치하지 않습니다 |
 
 | 모델 종류 | 상태 |
 |---|---|
@@ -34,18 +35,18 @@ A free Revit add-in for batch PDF / DWG export of sheets. (English below)
 ## 설치
 
 1. [Releases](../../releases/latest)에서 `SetPlot_Setup_vX.Y.Z.exe`를 내려받아 실행합니다.
-2. Revit이 켜져 있어도 설치할 수 있습니다. 설치 후 SetPlot 창을 닫았다 다시 열면 새 버전이 적용됩니다.
-3. SetPlot 창 오른쪽 아래에 표시되는 버전이 내려받은 버전과 같으면 완료입니다.
+2. 관리자 권한 없이 설치됩니다. Revit이 켜져 있어도 설치할 수 있습니다.
+3. Revit을 처음 켤 때 SetPlot에 대한 애드인 보안 확인 창이 뜨면 **[항상 로드]**를 누르세요. 그 Revit 버전에서는 다시 묻지 않습니다.
+4. SetPlot 창 오른쪽 아래에 표시되는 버전이 내려받은 버전과 같으면 완료입니다.
 
-### 서명 인증서 안내
+v1.x에서 올리는 경우 설치 후 Revit을 한 번 재시작해야 합니다.
 
-SetPlot은 자체 발급한 코드 서명 인증서로 서명되어 있습니다. 설치 프로그램은 이 인증서를
-**현재 Windows 사용자의 "신뢰할 수 있는 루트 인증 기관"과 "신뢰할 수 있는 게시자"에 등록**합니다.
-등록할 때 Windows 확인 창이 한 번 뜹니다.
+### 서명 안내
 
-- 이 인증서는 **코드 서명 전용**이라 웹사이트(HTTPS) 인증서로는 쓰일 수 없습니다.
-- 회사 PC는 보안 정책 때문에 등록이 막힐 수 있습니다. 이 경우 IT 담당자에게 문의하세요.
-- 제거 프로그램은 인증서를 지우지 않습니다. 지우려면 `certmgr.msc`에서 두 저장소의 해당 인증서를 삭제하세요.
+- SetPlot은 게시자 **"Da Bimci"의 자체 서명 인증서**로 서명되어 있습니다. 외부 기관이 게시자를 검증한 인증서는 아닙니다.
+- 설치 프로그램은 **Windows 인증서 저장소에 아무것도 등록하지 않습니다.**
+- SetPlot은 설치 파일에 들어 있는 게시자 인증서와 서명이 정확히 일치하는 파일만 불러오고, 변조된 파일은 거부합니다.
+- 내려받은 파일의 SHA-256은 각 릴리스 설명에 적어 둡니다. 내려받은 파일과 비교할 수 있습니다.
 
 ## 문의 · Contact
 
@@ -73,9 +74,11 @@ multi-RVT export into delivery folders, combined PDF, team-shared bundles stored
 and optional DWG post-processing (requires an external CAD).
 
 - **Download:** [latest release](../../releases/latest)
-- **Verified:** Revit 2025. Revit 2023 / 2024 / 2026, ACC cloud models and multi-user shared bundles are not yet verified.
-- **Signing:** the installer registers a self-issued, code-signing-only certificate in the current user's
-  Trusted Root and Trusted Publishers stores. The uninstaller does not remove it.
+- **Verified:** Revit 2025. Revit 2023 / 2024 / 2026 are experimental; Revit 2022 is not installed.
+  ACC cloud models and multi-user shared bundles are not yet verified.
+- **Signing:** self-signed by "Da Bimci". The installer does not add anything to Windows certificate stores
+  and needs no admin rights; SetPlot only loads files whose signature matches its pinned publisher certificate.
+  Revit asks once per version — choose "Always Load". SHA-256 of each download is listed in the release notes.
 - **Contact:** [Issues](../../issues/new/choose) · [Discussions](../../discussions) · [private feedback](https://dev.dabimci.com/feedback/).
   Please remove project or drawing names from logs and screenshots before posting.
 - Free to use. Source code is not published.

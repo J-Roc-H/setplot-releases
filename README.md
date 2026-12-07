@@ -36,11 +36,11 @@ A free Revit add-in for batch PDF / DWG export of sheets. (English below)
 
 1. [Releases](../../releases/latest)에서 `SetPlot_Setup_vX.Y.Z.exe`를 내려받아 실행합니다.
 2. 설치 창에 이 PC의 Windows와 설치된 Revit 버전, 설치 종류(처음 설치·업데이트·재설치·이전 판으로 되돌리기)가 표시됩니다. **Y**를 누르면 설치하고 **C** 또는 **Esc**를 누르면 아무것도 바꾸지 않고 끝납니다. Enter만 누르면 다시 묻습니다.
-3. 관리자 권한 없이 설치됩니다. Revit이 켜져 있어도 설치·업데이트할 수 있으며, 다음에 SetPlot 창을 열 때 새 판으로 바뀝니다(Revit 재시작 불필요).
-4. Revit을 처음 켤 때 SetPlot에 대한 애드인 보안 확인 창이 뜨면 **[항상 로드]**를 누르세요. 그 Revit 버전에서는 다시 묻지 않습니다.
+3. 관리자 권한 없이 설치됩니다. Revit이 켜져 있어도 설치·업데이트할 수 있으며, 다음에 SetPlot 창을 열 때 새 판으로 바뀝니다.
+4. Revit을 켤 때 **「보안 - 서명되지 않은 애드인」** 창이 뜨면 **[항상 로드]**를 누르세요. 업데이트하면 새 판이 새 폴더에 설치되므로 다음 Revit 시작 때 같은 창이 다시 뜹니다. 그때도 **[항상 로드]**를 누르면 됩니다.
 5. SetPlot 창 오른쪽 아래에 표시되는 버전이 내려받은 버전과 같으면 완료입니다.
 
-v1.x에서 올리는 경우 설치 후 Revit을 한 번 재시작해야 합니다.
+이전 판(v2.2.x 이하)에서 v2.3.0으로 올릴 때는 Revit이 먼저 읽는 로더가 바뀌므로, 설치 후 Revit을 한 번 재시작해야 합니다.
 
 ### 내려받은 파일 확인
 
@@ -52,13 +52,9 @@ Get-FileHash .\SetPlot_Setup_vX.Y.Z.exe -Algorithm SHA256
 
 ### 서명 안내
 
-<!-- 초안 메모(공개 전 삭제): 아래 문단은 R1 후보 E(인증서 저장소 등록 없음) 기준이다. 후보 A를 채택하면
-     "설치 프로그램은 현재 사용자의 신뢰할 수 있는 루트·게시자 저장소에 Da Bimci 인증서를 등록합니다"로 바꾸고
-     제거 때 함께 지워지는지(실측 결과)를 적는다. -->
-
-- SetPlot은 게시자 **"Da Bimci"의 자체 서명 인증서**로 서명되어 있습니다. 외부 기관이 게시자를 검증한 인증서는 아닙니다.
+- 설치 파일과 기능 파일은 게시자 **"Da Bimci"의 자체 서명 인증서**로 서명되어 있습니다. 외부 기관이 게시자를 검증한 인증서는 아닙니다.
 - 설치 프로그램은 **Windows 인증서 저장소에 아무것도 등록하지 않습니다.**
-- SetPlot은 설치 파일에 들어 있는 게시자 인증서와 서명이 정확히 일치하는 파일만 불러오고, 변조된 파일은 거부합니다.
+- Revit이 먼저 읽는 작은 로더 파일은 서명하지 않았습니다. 그래서 Revit이 「보안 - 서명되지 않은 애드인」 창을 띄웁니다. 로더는 기능 파일의 서명이 설치 파일에 고정된 게시자 인증서와 정확히 일치할 때만 불러오고, 변조되거나 서명이 없는 파일은 거부합니다.
 - 내려받은 파일의 SHA-256은 각 릴리스 설명에 적어 둡니다. 내려받은 파일과 비교할 수 있습니다.
 
 ## 제거
@@ -89,7 +85,7 @@ Issues와 Discussions는 누구나 볼 수 있습니다.
 
 - 무료로 사용할 수 있습니다.
 - 소스 코드는 공개하지 않습니다. 이 저장소에는 설치 파일과 안내만 있습니다.
-- 사용한 외부 구성요소의 라이선스 고지는 설치 폴더의 설명서에 있습니다.
+- SetPlot에는 외부 구성요소 PDFsharp 6.2.4(MIT)와 Microsoft .NET 구성요소가 들어 있습니다. 라이선스 고지 전문은 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)와 설치 폴더 설명서(README.txt) 끝에 있습니다.
 
 ---
 
@@ -103,8 +99,11 @@ and optional DWG post-processing (requires an external CAD).
 - **Verified:** Revit 2025. Revit 2023 / 2024 / 2026 are experimental; Revit 2022 is not installed.
   ACC cloud models and multi-user shared bundles are not yet verified.
 - **Signing:** self-signed by "Da Bimci". The installer does not add anything to Windows certificate stores
-  and needs no admin rights; SetPlot only loads files whose signature matches its pinned publisher certificate.
-  Revit asks once per version — choose "Always Load". SHA-256 of each download is listed in the release notes.
+  and needs no admin rights. The small loader that Revit reads first is unsigned, so Revit shows
+  "Security - Unsigned Add-In" — choose "Always Load". Each update installs into a new folder, so Revit asks again
+  once after an update. The loader only loads feature files whose signature matches its pinned publisher certificate.
+  Upgrading from v2.2.x or earlier to v2.3.0 needs one Revit restart (the loader changed).
+  SHA-256 of each download is listed in the release notes.
 - **Install / remove:** the installer shows your Windows and Revit versions and the install kind; press Y to install,
   C or Esc to leave everything unchanged. Updating while Revit runs is fine. Remove it from Windows Settings → Apps
   with Revit closed; exported files and other add-ins are kept.
@@ -112,3 +111,5 @@ and optional DWG post-processing (requires an external CAD).
 - **Contact:** [Issues](../../issues/new/choose) · [Discussions](../../discussions) · [private feedback](https://dev.dabimci.com/feedback/).
   Please remove project or drawing names from logs and screenshots before posting.
 - Free to use. Source code is not published.
+- Third-party components: PDFsharp 6.2.4 (MIT) and Microsoft .NET packages — full notices in
+  [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) and at the end of the bundled README.txt.

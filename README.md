@@ -20,17 +20,17 @@ A free Revit add-in for batch PDF / DWG export of sheets. (English below)
 
 | Revit | 상태 |
 |---|---|
-| 2025 | 실제 사용 확인 |
-| 2023 · 2024 · 2026 | 실험적 지원 (설치는 되지만 아직 확인하지 못했습니다) |
+| 2023 · 2025 | 실무 사용 (여러 PC에서 설치·출력까지) |
+| 2024 · 2026 | 지원 (2024는 2023과, 2026은 2025와 같은 빌드가 설치됩니다) |
 | 2022 이하 | 설치하지 않습니다 |
 
 | 모델 종류 | 상태 |
 |---|---|
-| 로컬 RVT | 확인 |
+| 로컬 RVT | 실무 사용 |
 | 워크셰어 중앙 모델 (여러 사람 동시 작업) | 공용 묶음 동시 사용은 아직 확인하지 못했습니다 |
-| ACC / BIM 360 클라우드 모델 | 아직 확인하지 못했습니다 |
+| ACC / BIM 360 클라우드 모델 | 실무 사용 (클라우드 모델에서 출력) |
 
-확인하지 못한 환경에서 문제가 생기면 [문의](#문의--contact)로 알려 주세요. 지원 범위를 넓히는 데 가장 큰 도움이 됩니다.
+써 보신 환경과 문제를 [문의](#문의--contact)로 알려 주시면 지원 범위를 넓히는 데 큰 도움이 됩니다.
 
 ## 설치
 
@@ -106,8 +106,9 @@ multi-RVT export into delivery folders, combined PDF, team-shared bundles stored
 and optional DWG post-processing (requires an external CAD).
 
 - **Download:** [latest release](../../releases/latest)
-- **Verified:** Revit 2025. Revit 2023 / 2024 / 2026 are experimental; Revit 2022 is not installed.
-  ACC cloud models and multi-user shared bundles are not yet verified.
+- **In practical use:** Revit 2023 and 2025 on several PCs, including ACC cloud models. Revit 2024 / 2026 are
+  supported with the same builds (2024 = 2023 build, 2026 = 2025 build); Revit 2022 is not installed.
+  Several people using one shared bundle on the same central model at once is not yet confirmed.
 - **Signing:** self-signed by "Da Bimci". The installer does not add anything to Windows certificate stores
   and needs no admin rights. The small loader that Revit reads first is unsigned, so Revit shows
   "Security - Unsigned Add-In" — choose "Always Load". Each update installs into a new folder, so Revit asks again

@@ -40,7 +40,7 @@ A free Revit add-in for batch PDF / DWG export of sheets. (English below)
 4. Revit을 켤 때 **「보안 - 서명되지 않은 애드인」** 창이 뜨면 **[항상 로드]**를 누르세요. 업데이트하면 새 판이 새 폴더에 설치되므로 다음 Revit 시작 때 같은 창이 다시 뜹니다. 그때도 **[항상 로드]**를 누르면 됩니다.
 5. SetPlot 창 오른쪽 아래에 표시되는 버전이 내려받은 버전과 같으면 완료입니다.
 
-이전 판(v2.2.x 이하)에서 v2.3.0으로 올릴 때는 Revit이 먼저 읽는 로더가 바뀌므로, 설치 후 Revit을 한 번 재시작해야 합니다.
+이전 판(v2.2.x 이하)에서 v2.3.0 이상으로 올릴 때는 Revit이 먼저 읽는 로더가 바뀌므로, 설치 후 Revit을 한 번 재시작해야 합니다. v2.3.0에서 v2.3.1로 올릴 때는 SetPlot 창만 닫았다 다시 열면 됩니다.
 
 ### 내려받은 파일 확인
 
@@ -113,12 +113,16 @@ and optional DWG post-processing (requires an external CAD).
   and needs no admin rights. The small loader that Revit reads first is unsigned, so Revit shows
   "Security - Unsigned Add-In" — choose "Always Load". Each update installs into a new folder, so Revit asks again
   once after an update. The loader only loads feature files whose signature matches its pinned publisher certificate.
-  Upgrading from v2.2.x or earlier to v2.3.0 needs one Revit restart (the loader changed).
+  Upgrading from v2.2.x or earlier to v2.3.0 or later needs one Revit restart (the loader changed);
+  from v2.3.0 to v2.3.1, just close and reopen the SetPlot window.
   SHA-256 of each download is listed in the release notes.
 - **Install / remove:** the installer shows your Windows and Revit versions and the install kind; press Y to install,
   C or Esc to leave everything unchanged. Updating while Revit runs is fine. Remove it from Windows Settings → Apps
   with Revit closed; exported files and other add-ins are kept.
-- **Statistics:** v2.3.0 collects and sends no usage or error data.
+- **Product improvement (optional):** on first install the installer asks separately for consent to collection/use
+  and to transfer abroad; usage statistics and sanitized error information are sent only when both are accepted.
+  Every feature works without it, and it can be stopped (with a deletion request) from the version label's
+  right-click menu. Details: [privacy policy](https://dev.dabimci.com/privacy/#setplot-improvement).
 - **Contact:** [Issues](../../issues/new/choose) · [Discussions](../../discussions) · [private feedback](https://dev.dabimci.com/feedback/).
   Please remove project or drawing names from logs and screenshots before posting.
 - Free to use. Source code is not published.
